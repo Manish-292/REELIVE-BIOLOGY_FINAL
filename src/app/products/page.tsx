@@ -7,34 +7,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, MessageSquare, Phone, RefreshCw, Search } from "lucide-react";
 import { Product } from "@/lib/productsStore";
 
-const fallbackProducts: Product[] = [
-  {
-    id: "syringe",
-    name: "Disposable Syringe",
-    category: "Medical Essentials",
-    price: "",
-    image: "/syringe.png",
-    intro: "Premium single-use medical grade syringe built under strict cleanroom operations.",
-    description: "Engineered to ensure patient safety and dose accuracy, REELIVE BIOLOGY's Disposable Syringes feature a clear barrel for clear fluid visibility.",
-    specs: [{ label: "Capacity Options", value: "2ml, 5ml, 10ml" }],
-    features: ["Ultra-clear barrel structure"],
-    inStock: true,
-    createdAt: "2026-08-01T00:00:00.000Z",
-  },
-  {
-    id: "stapler",
-    name: "Disposable Skin Stapler",
-    category: "Surgical Consumables",
-    price: "",
-    image: "/stapler.png",
-    intro: "Ergonomic medical-grade skin stapler for secure and swift surgical wound closure.",
-    description: "Designed for rapid wound closure and surgical efficiency, REELIVE BIOLOGY's Disposable Skin Stapler features 35 preloaded staples.",
-    specs: [{ label: "Staple Count", value: "35 Staples" }],
-    features: ["Ergonomic grip handles"],
-    inStock: true,
-    createdAt: "2026-08-01T00:00:00.000Z",
-  },
-];
+const fallbackProducts: Product[] = [];
 
 function ProductCard({ product, index }: { product: Product; index: number }) {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -208,7 +181,7 @@ export default function ProductsPage() {
       try {
         const res = await fetch("/api/products");
         const data = await res.json();
-        if (data.success && Array.isArray(data.products) && data.products.length > 0) {
+        if (data.success && Array.isArray(data.products)) {
           setProductList(data.products);
         }
       } catch (err) {

@@ -18,34 +18,7 @@ import {
 import { Product } from "@/lib/productsStore";
 
 // Default fallback preview products
-const defaultProducts: Product[] = [
-  {
-    id: "syringe",
-    name: "Disposable Syringe",
-    category: "Medical Essentials",
-    price: "",
-    image: "/syringe.png",
-    intro: "Premium single-use medical grade syringe built under strict cleanroom operations.",
-    description: "",
-    specs: [],
-    features: [],
-    inStock: true,
-    createdAt: "",
-  },
-  {
-    id: "stapler",
-    name: "Disposable Skin Stapler",
-    category: "Surgical Consumables",
-    price: "",
-    image: "/stapler.png",
-    intro: "Ergonomic medical-grade skin stapler for secure and swift surgical wound closure.",
-    description: "",
-    specs: [],
-    features: [],
-    inStock: true,
-    createdAt: "",
-  },
-];
+const defaultProducts: Product[] = [];
 
 // CountUp Component for animated counters
 function Counter({ value, suffix = "", delay = 0 }: { value: number; suffix?: string; delay?: number }) {
@@ -141,7 +114,7 @@ export default function HomePage() {
       try {
         const res = await fetch("/api/products");
         const data = await res.json();
-        if (data.success && Array.isArray(data.products) && data.products.length > 0) {
+        if (data.success && Array.isArray(data.products)) {
           setCatalogProducts(data.products);
         }
       } catch (err) {
