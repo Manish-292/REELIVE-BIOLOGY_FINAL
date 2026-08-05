@@ -36,7 +36,7 @@ export default function Navbar() {
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
         scrolled
           ? "py-4 bg-[#0D4B2F]/95 backdrop-blur-md shadow-lg shadow-black/20 border-b border-white/10"
-          : "py-6 bg-[#0D4B2F]/80 backdrop-blur-sm md:bg-transparent"
+          : "py-6 bg-[#0D4B2F]/90 backdrop-blur-md border-b border-white/5"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">

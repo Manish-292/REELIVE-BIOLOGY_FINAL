@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": "manish",
+    "name": "manish",
+    "category": "Medical Consumables",
+    "price": "450",
+    "image": "/syringe.png",
+    "intro": "Test product tagline",
+    "description": "Test product description",
+    "specs": [
+      {
+        "value": "Sterile",
+        "label": "Sterility"
+      }
+    ],
+    "features": [
+      "Feature 1",
+      "Feature 2"
+    ],
+    "inStock": true,
+    "createdAt": "2026-08-05T13:30:29.824Z"
+  }
+]
