@@ -9,10 +9,10 @@ export default function Footer() {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-brand-primary/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 mb-16">
           
           {/* Brand Column */}
-          <div className="md:col-span-1.5 flex flex-col gap-6">
+          <div className="md:col-span-5 flex flex-col gap-6">
             <Link href="/" className="flex items-center gap-3">
               <div className="relative w-12 h-12 rounded-full bg-white p-1 shadow-sm flex items-center justify-center">
                 <div className="relative w-full h-full">
@@ -47,7 +47,7 @@ export default function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div className="flex flex-col gap-6">
+          <div className="md:col-span-3 flex flex-col gap-6">
             <h4 className="font-serif text-lg font-semibold tracking-wide text-white">
               Corporate Links
             </h4>
@@ -67,23 +67,8 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Catalog */}
-          <div className="flex flex-col gap-6">
-            <h4 className="font-serif text-lg font-semibold tracking-wide text-white">
-              Distributed Products
-            </h4>
-            <div className="flex flex-col gap-3 text-sm text-white/60">
-              <Link href="/products" className="hover:text-white transition-colors duration-300">
-                Disposable Syringe (₹20)
-              </Link>
-              <Link href="/products" className="hover:text-white transition-colors duration-300">
-                Disposable Skin Stapler (₹1,790)
-              </Link>
-            </div>
-          </div>
-
           {/* Contact Details */}
-          <div className="flex flex-col gap-6">
+          <div className="md:col-span-4 flex flex-col gap-6">
             <h4 className="font-serif text-lg font-semibold tracking-wide text-white">
               Headquarters
             </h4>
