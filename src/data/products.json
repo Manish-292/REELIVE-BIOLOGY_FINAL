@@ -1,0 +1,104 @@
+[
+  {
+    "id": "syringe",
+    "name": "Disposable Syringe",
+    "category": "Medical Essentials",
+    "price": "20",
+    "image": "/syringe.png",
+    "intro": "Premium single-use medical grade syringe built under strict cleanroom operations.",
+    "description": "Engineered to ensure patient safety and dose accuracy, REELIVE BIOLOGY's Disposable Syringes feature a clear barrel for clear fluid visibility, bold scale markings for correct volume measurement, and a smooth latex-free plunger for stable control. Built using medical-grade polypropylene, this sterile syringe is designed for healthcare professionals who prioritize precision and clinical reliability.",
+    "specs": [
+      {
+        "label": "Model Number",
+        "value": "REELIVE-DS-5ML"
+      },
+      {
+        "label": "Capacity Options",
+        "value": "2ml, 5ml, 10ml, 20ml"
+      },
+      {
+        "label": "Needle Connection",
+        "value": "Luer Lock & Luer Slip configurations"
+      },
+      {
+        "label": "Sterile Standard",
+        "value": "EO Gas (Ethylene Oxide) Sterilized"
+      },
+      {
+        "label": "Material Composition",
+        "value": "Medical Grade Polypropylene (Latex-Free Plunger)"
+      },
+      {
+        "label": "Shelf Life",
+        "value": "5 Years"
+      },
+      {
+        "label": "Packaging Unit",
+        "value": "100 Units per Box"
+      },
+      {
+        "label": "Regulatory Compliance",
+        "value": "ISO 13485, CE Certified"
+      }
+    ],
+    "features": [
+      "Ultra-clear barrel structure for fluid bubbles check",
+      "Robust double-seal ring gasket prevent back-leakage",
+      "Ergonomic finger flange handles for stable injection grip",
+      "Silicone lubrication coat for smooth plunge motion"
+    ],
+    "inStock": true,
+    "createdAt": "2026-08-01T00:00:00.000Z"
+  },
+  {
+    "id": "stapler",
+    "name": "Disposable Skin Stapler",
+    "category": "Surgical Consumables",
+    "price": "1,790",
+    "image": "/stapler.png",
+    "intro": "Ergonomic medical-grade skin stapler for secure and swift surgical wound closure.",
+    "description": "Designed for rapid wound closure and surgical efficiency, REELIVE BIOLOGY's Disposable Skin Stapler features 35 preloaded medical-grade stainless steel staples. The ergonomic handle is engineered to fit comfortably in the clinician's hand, offering stable leverage and minimal friction during deployment. A clear visibility window allows surgical teams to track staple count. This clinical device accelerates procedure times and promotes smooth wound healing.",
+    "specs": [
+      {
+        "label": "Model Number",
+        "value": "REELIVE-SS-35W"
+      },
+      {
+        "label": "Staple Count",
+        "value": "35 Preloaded Staples"
+      },
+      {
+        "label": "Staple Dimensions",
+        "value": "6.5mm Width x 4.0mm Height"
+      },
+      {
+        "label": "Wire Thickness",
+        "value": "0.6mm (Wide Staple Size)"
+      },
+      {
+        "label": "Staple Material",
+        "value": "Surgical Grade 316L Stainless Steel"
+      },
+      {
+        "label": "Sterilization Method",
+        "value": "Gamma Radiation Sterilized"
+      },
+      {
+        "label": "Packaging Unit",
+        "value": "Individual Sterile Blister Tray"
+      },
+      {
+        "label": "Regulatory Compliance",
+        "value": "ISO 13485, CE, FDA Registered"
+      }
+    ],
+    "features": [
+      "Ergonomic grip handles for minimal hand exhaustion",
+      "Angled nosepiece structure for precise staple sightline",
+      "Automatic feed mechanism avoids staple jamming",
+      "Stretches surgical closure speed up to 4x compared to sutures"
+    ],
+    "inStock": true,
+    "createdAt": "2026-08-01T00:00:00.000Z"
+  }
+]
