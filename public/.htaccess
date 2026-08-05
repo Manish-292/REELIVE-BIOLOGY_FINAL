@@ -5,10 +5,10 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^api/(.*)$ api.php?route=$1 [QSA,L]
 
-# 2. Route product detail dynamic links (e.g. /products/xyz) to the precompiled products/1.html template
+# 2. Route product detail dynamic links (e.g. /products/xyz) to the precompiled products/1/index.html template
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^products/([^/]+)/?$ products/1.html [L]
+RewriteRule ^products/([^/]+)/?$ products/1/index.html [L]
 
 # 3. Handle standard HTML extension removal (e.g. allow loading /about instead of /about.html)
 RewriteCond %{REQUEST_FILENAME} !-f

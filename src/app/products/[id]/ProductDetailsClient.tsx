@@ -9,11 +9,21 @@ import { Product } from "@/lib/productsStore";
 
 export default function ProductDetailsClient() {
   const params = useParams();
-  const id = params?.id as string;
+  const [id, setId] = useState<string>("");
 
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const pathParts = window.location.pathname.split("/").filter(Boolean);
+      const resolvedId = pathParts[pathParts.length - 1] || (params?.id as string);
+      setId(resolvedId);
+    } else {
+      setId(params?.id as string);
+    }
+  }, [params]);
 
   useEffect(() => {
     if (!id) return;

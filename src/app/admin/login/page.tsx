@@ -227,7 +227,7 @@ export default function AdminLoginPage() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="e.g. krkmay1978@gmail.com"
+                    placeholder="Enter Mail ID"
                     autoComplete="off"
                     className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-400 text-white text-sm outline-none transition-all placeholder:text-slate-500"
                   />
