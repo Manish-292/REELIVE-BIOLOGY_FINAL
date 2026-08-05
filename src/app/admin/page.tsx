@@ -589,12 +589,13 @@ export default function AdminDashboardPage() {
       {/* CREATE / EDIT PRODUCT MODAL */}
       <AnimatePresence>
         {isModalOpen && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+          <div data-lenis-prevent className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-2xl p-6 md:p-8 my-8 shadow-2xl relative text-slate-100 max-h-[90vh] overflow-y-auto"
+              data-lenis-prevent
+              className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-2xl p-6 md:p-8 my-8 shadow-2xl relative text-slate-100 max-h-[85vh] overflow-y-auto"
             >
               {/* Modal Header */}
               <div className="flex justify-between items-center pb-6 border-b border-slate-800 mb-6">
@@ -788,7 +789,7 @@ export default function AdminDashboardPage() {
                     </button>
                   </div>
 
-                  <div className="flex flex-col gap-2 max-h-40 overflow-y-auto pr-1">
+                  <div data-lenis-prevent className="flex flex-col gap-2 max-h-40 overflow-y-auto pr-1">
                     {specs.map((spec, sIdx) => (
                       <div key={sIdx} className="flex items-center gap-2">
                         <input
@@ -832,7 +833,7 @@ export default function AdminDashboardPage() {
                     </button>
                   </div>
 
-                  <div className="flex flex-col gap-2 max-h-40 overflow-y-auto pr-1">
+                  <div data-lenis-prevent className="flex flex-col gap-2 max-h-40 overflow-y-auto pr-1">
                     {features.map((feat, fIdx) => (
                       <div key={fIdx} className="flex items-center gap-2">
                         <input
@@ -888,7 +889,7 @@ export default function AdminDashboardPage() {
       {/* CONFIRM DELETE MODAL */}
       <AnimatePresence>
         {productToDelete && (
-          <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+          <div data-lenis-prevent className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
