@@ -172,14 +172,14 @@ export default function HomePage() {
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1, transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] } }}
-            className="relative w-40 h-40 md:w-48 md:h-48 mb-8 bg-white/50 backdrop-blur-md rounded-full border border-brand-primary/10 flex items-center justify-center shadow-xl shadow-brand-primary/5 p-4 animate-pulse-slow"
+            className="relative w-40 h-40 md:w-48 md:h-48 mb-8 bg-white rounded-full border border-brand-primary/10 flex items-center justify-center shadow-xl shadow-brand-primary/5 p-5 animate-pulse-slow"
           >
             <div className="relative w-full h-full animate-float-slow">
               <Image
                 src="/logo.png"
                 alt="Reelive Biology Logo"
                 fill
-                className="object-contain filter brightness-110 drop-shadow-[0_0_20px_rgba(13,75,47,0.25)]"
+                className="object-contain"
               />
             </div>
           </motion.div>

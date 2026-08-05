@@ -17,9 +17,8 @@ if (!globalForOTP._pendingOTPs) {
 }
 
 export function validateAdminCredentials(email: string, pass: string): boolean {
-  if (!email || !email.trim()) return false;
-  if (!pass || !pass.trim()) return false;
-  return true;
+  if (!email || !pass) return false;
+  return email.trim().toLowerCase() === "krkmay1978@gmail.com" && pass.trim() === "Reelive@2027";
 }
 
 export function generateOTP(email: string): { code: string; expiresAt: number } {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -28,10 +28,17 @@ export default function AdminLoginPage() {
   const [step, setStep] = useState<"credentials" | "otp">("credentials");
 
   // Form State
-  const [email, setEmail] = useState("admin@reelivebiology.com");
-  const [password, setPassword] = useState("admin123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [otp, setOtp] = useState("");
+
+  // Clear fields on mount to override browser autofill
+  useEffect(() => {
+    setEmail("");
+    setPassword("");
+    setOtp("");
+  }, []);
 
   // OTP preview & status state
   const [devOtpCode, setDevOtpCode] = useState<string | null>(null);
@@ -157,8 +164,10 @@ export default function AdminLoginPage() {
       {/* Header Logo */}
       <div className="flex flex-col items-center mb-8 z-10 text-center">
         <Link href="/" className="group flex items-center gap-3 mb-4">
-          <div className="relative w-12 h-12 rounded-2xl bg-white/10 p-2 border border-white/20 backdrop-blur-md transition-transform group-hover:scale-105">
-            <Image src="/logo.png" alt="REELIVE BIOLOGY" fill className="object-contain" />
+          <div className="relative w-12 h-12 rounded-full bg-white p-1.5 border border-white/20 shadow-md transition-transform group-hover:scale-105 flex items-center justify-center">
+            <div className="relative w-full h-full">
+              <Image src="/logo.png" alt="REELIVE BIOLOGY" fill className="object-contain" />
+            </div>
           </div>
           <span className="font-serif text-2xl font-bold tracking-widest uppercase text-white">
             REELIVE BIOLOGY
@@ -185,6 +194,7 @@ export default function AdminLoginPage() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 20 }}
               onSubmit={handleCredentialsSubmit}
+              autoComplete="off"
               className="flex flex-col gap-6"
             >
               <div>
@@ -217,7 +227,8 @@ export default function AdminLoginPage() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="e.g. admin@reelivebiology.com"
+                    placeholder="e.g. krkmay1978@gmail.com"
+                    autoComplete="off"
                     className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-400 text-white text-sm outline-none transition-all placeholder:text-slate-500"
                   />
                 </div>
@@ -236,6 +247,7 @@ export default function AdminLoginPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
+                    autoComplete="new-password"
                     className="w-full pl-11 pr-11 py-3.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-400 text-white text-sm outline-none transition-all placeholder:text-slate-500"
                   />
                   <button

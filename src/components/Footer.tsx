@@ -14,13 +14,15 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="md:col-span-1.5 flex flex-col gap-6">
             <Link href="/" className="flex items-center gap-3">
-              <div className="relative w-12 h-12">
-                <Image
-                  src="/logo.png"
-                  alt="Reelive Biology Logo"
-                  fill
-                  className="object-contain filter brightness-125"
-                />
+              <div className="relative w-12 h-12 rounded-full bg-white p-1 shadow-sm flex items-center justify-center">
+                <div className="relative w-full h-full">
+                  <Image
+                    src="/logo.png"
+                    alt="Reelive Biology Logo"
+                    fill
+                    className="object-contain"
+                  />
+                </div>
               </div>
               <div className="flex flex-col">
                 <span className="font-serif text-xl font-bold tracking-wider text-white">

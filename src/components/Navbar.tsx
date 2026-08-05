@@ -42,13 +42,15 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
         {/* Logo and Brand */}
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="relative w-10 h-10 transition-transform duration-500 group-hover:rotate-12">
-            <Image
-              src="/logo.png"
-              alt="Reelive Biology Logo"
-              fill
-              className="object-contain filter brightness-125"
-            />
+          <div className="relative w-10 h-10 rounded-full bg-white p-1 shadow-sm transition-transform duration-500 group-hover:rotate-12 flex items-center justify-center">
+            <div className="relative w-full h-full">
+              <Image
+                src="/logo.png"
+                alt="Reelive Biology Logo"
+                fill
+                className="object-contain"
+              />
+            </div>
           </div>
           <div className="flex flex-col">
             <span className="font-serif text-lg md:text-xl font-bold tracking-wider text-white">

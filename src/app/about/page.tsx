@@ -35,13 +35,13 @@ export default function AboutPage() {
 
         <div className="lg:col-span-5 flex justify-center">
           {/* Logo representation */}
-          <div className="relative w-64 h-64 md:w-80 md:h-80 bg-brand-primary/5 rounded-full border border-brand-primary/10 flex items-center justify-center shadow-inner">
+          <div className="relative w-64 h-64 md:w-80 md:h-80 bg-white rounded-full border border-brand-primary/10 flex items-center justify-center shadow-md">
             <div className="relative w-44 h-44 animate-pulse-slow">
               <Image
                 src="/logo.png"
                 alt="Reelive Biology Logo"
                 fill
-                className="object-contain filter brightness-125 drop-shadow-[0_0_20px_rgba(13,75,47,0.25)]"
+                className="object-contain"
               />
             </div>
           </div>

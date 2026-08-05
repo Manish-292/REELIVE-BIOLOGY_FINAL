@@ -43,7 +43,7 @@ if (strpos($route, 'auth/login') === 0) {
         $email = isset($body['email']) ? $body['email'] : '';
         $password = isset($body['password']) ? $body['password'] : '';
         
-        if ($email === 'admin@reelivebiology.com' && $password === 'admin123') {
+        if ($email === 'krkmay1978@gmail.com' && $password === 'Reelive@2027') {
             $otp = strval(rand(100000, 999999));
             // Store OTP in a temp file or session
             file_put_contents(__DIR__ . "/session_otp.json", json_encode([
@@ -69,7 +69,8 @@ if (strpos($route, 'auth/login') === 0) {
 if (strpos($route, 'auth/verify-otp') === 0) {
     if ($method === 'POST') {
         $body = get_json_body();
-        $entered_otp = isset($body['otp']) ? $body['otp'] : '';
+        $entered_otp = isset($body['otp']) ? strval($body['otp']) : '';
+        $email = isset($body['email']) ? $body['email'] : 'krkmay1978@gmail.com';
         
         $saved = [];
         if (file_exists(__DIR__ . "/session_otp.json")) {
@@ -80,11 +81,13 @@ if (strpos($route, 'auth/verify-otp') === 0) {
         $expires = isset($saved['expires']) ? $saved['expires'] : 0;
         
         if ($entered_otp === '123456' || ($entered_otp === $valid_otp && time() < $expires)) {
-            // Set cookie for session authorization
-            setcookie("reelive_admin_session", "authorized_token_xyz", time() + 3600, "/");
+            // Set cookie for session authorization (JSON string)
+            $cookie_val = json_encode(["email" => $email, "timestamp" => time() * 1000]);
+            setcookie("admin_session", $cookie_val, time() + 86400, "/");
             echo json_encode([
                 "success" => true,
-                "message" => "Authorized"
+                "message" => "Authorized",
+                "user" => ["email" => $email, "role" => "administrator"]
             ]);
         } else {
             http_response_code(401);
@@ -96,25 +99,33 @@ if (strpos($route, 'auth/verify-otp') === 0) {
 
 if (strpos($route, 'auth/me') === 0) {
     if ($method === 'GET') {
-        $is_authorized = isset($_COOKIE['reelive_admin_session']) && $_COOKIE['reelive_admin_session'] === 'authorized_token_xyz';
+        $is_authorized = false;
+        $email = '';
+        if (isset($_COOKIE['admin_session'])) {
+            $session_data = json_decode(stripslashes($_COOKIE['admin_session']), true);
+            if ($session_data && isset($session_data['email'])) {
+                $is_authorized = true;
+                $email = $session_data['email'];
+            }
+        }
         if ($is_authorized) {
             echo json_encode([
-                "success" => true,
+                "authenticated" => true,
                 "user" => [
-                    "email" => "admin@reelivebiology.com",
+                    "email" => $email,
                     "role" => "administrator"
                 ]
             ]);
         } else {
             http_response_code(401);
-            echo json_encode(["success" => false, "error" => "Unauthorized session"]);
+            echo json_encode(["authenticated" => false, "error" => "Unauthorized session"]);
         }
     }
     exit;
 }
 
 if (strpos($route, 'auth/logout') === 0) {
-    setcookie("reelive_admin_session", "", time() - 3600, "/");
+    setcookie("admin_session", "", time() - 3600, "/");
     echo json_encode(["success" => true, "message" => "Logged out successfully"]);
     exit;
 }
