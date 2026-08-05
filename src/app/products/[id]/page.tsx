@@ -2,12 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, MessageSquare, Phone, ShieldCheck, CheckSquare, Truck } from "lucide-react";
-import { getProductsStore, getProductById } from "@/lib/productsStore";
+import { getProductById } from "@/lib/productsStore";
 
-export async function generateStaticParams() {
-  const products = await getProductsStore();
-  return products.map((p) => ({ id: p.id }));
-}
+export const dynamic = "force-dynamic";
 
 interface PageProps {
   params: Promise<{ id: string }>;
