@@ -90,6 +90,18 @@ export default function AdminDashboardPage() {
     checkAuth();
   }, [router]);
 
+  // Prevent background scroll when modals are open
+  useEffect(() => {
+    if (isModalOpen || productToDelete) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [isModalOpen, productToDelete]);
+
   // Fetch all products
   const fetchProducts = async () => {
     setLoadingProducts(true);
